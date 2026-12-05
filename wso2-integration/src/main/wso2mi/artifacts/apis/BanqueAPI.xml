@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/banque" name="BanqueAPI" xmlns="http://ws.apache.org/ns/synapse">
+  <resource methods="GET" uri-template="/solde/{numeroCompte}">
+    <inSequence>
+      <payloadFactory media-type="xml" template-type="default">
+        <format>
+          <ban:getSoldeRequest xmlns:ban="http://esmt.sn/banque">
+            <ban:numeroCompte>$1</ban:numeroCompte>
+          </ban:getSoldeRequest>
+        </format>
+        <args>
+          <arg evaluator="xml" expression="$ctx:uri.var.numeroCompte"/>
+        </args>
+      </payloadFactory>
+      <call><endpoint key="BanqueSoapEP"/></call>
+      <payloadFactory media-type="json" template-type="default">
+        <format>{"numeroCompte":"$1","solde":$2,"devise":"$3"}</format>
+        <args>
+          <arg evaluator="xml" expression="$body//*[local-name()='numeroCompte']"/>
+          <arg evaluator="xml" expression="$body//*[local-name()='solde']"/>
+          <arg evaluator="xml" expression="$body//*[local-name()='devise']"/>
+        </args>
+      </payloadFactory>
+      <property name="messageType" scope="axis2" value="application/json"/>
+      <respond/>
+    </inSequence>
+  </resource>
+    <!-- POST /banque/clients -->
+  <resource methods="POST" uri-template="/clients">
+    <inSequence>
+      <payloadFactory media-type="xml" template-type="default">
+        <format>
+          <ban:addClientRequest xmlns:ban="http://esmt.sn/banque">
+            <ban:nom>$1</ban:nom>
+            <ban:prenom>$2</ban:prenom>
+            <ban:email>$3</ban:email>
+            <ban:telephone>$4</ban:telephone>
+            <ban:soldeInitial>$5</ban:soldeInitial>
+          </ban:addClientRequest>
+        </format>
+        <args>
+          <arg evaluator="json" expression="$.nom"/>
+          <arg evaluator="json" expression="$.prenom"/>
+          <arg evaluator="json" expression="$.email"/>
+          <arg evaluator="json" expression="$.telephone"/>
+          <arg evaluator="json" expression="$.soldeInitial"/>
+        </args>
+      </payloadFactory>
+      <call><endpoint key="BanqueSoapEP"/></call>
+      <payloadFactory media-type="json" template-type="default">
+        <format>{"clientId":$1,"numeroCompte":"$2"}</format>
+        <args>
+          <arg evaluator="xml" expression="$body//*[local-name()='clientId']"/>
+          <arg evaluator="xml" expression="$body//*[local-name()='numeroCompte']"/>
+        </args>
+      </payloadFactory>
+      <property name="messageType" scope="axis2" value="application/json"/>
+      <respond/>
+    </inSequence>
+  </resource>
+
+  <!-- POST /banque/virements -->
+  <resource methods="POST" uri-template="/virements">
+    <inSequence>
+      <payloadFactory media-type="xml" template-type="default">
+        <format>
+          <ban:addTransferRequest xmlns:ban="http://esmt.sn/banque">
+            <ban:compteSource>$1</ban:compteSource>
+            <ban:compteDestination>$2</ban:compteDestination>
+            <ban:montant>$3</ban:montant>
+          </ban:addTransferRequest>
+        </format>
+        <args>
+          <arg evaluator="json" expression="$.compteSource"/>
+          <arg evaluator="json" expression="$.compteDestination"/>
+          <arg evaluator="json" expression="$.montant"/>
+        </args>
+      </payloadFactory>
+      <call><endpoint key="BanqueSoapEP"/></call>
+      <payloadFactory media-type="json" template-type="default">
+        <format>{"transferId":$1,"statut":"$2"}</format>
+        <args>
+          <arg evaluator="xml" expression="$body//*[local-name()='transferId']"/>
+          <arg evaluator="xml" expression="$body//*[local-name()='statut']"/>
+        </args>
+      </payloadFactory>
+      <property name="messageType" scope="axis2" value="application/json"/>
+      <respond/>
+    </inSequence>
+  </resource>
+</api> 
