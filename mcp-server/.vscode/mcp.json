@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "banque": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": ["${workspaceFolder}/server.py"],
+      "env": {
+        "BANQUE_API_URL": "http://localhost:8000/banque",
+        "CLIENTS_API_URL": "http://localhost:8000"
+      }
+    }
+  }
+}

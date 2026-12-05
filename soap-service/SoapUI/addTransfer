@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header/>
+   <SOAP-ENV:Body>
+      <ns2:addTransferResponse xmlns:ns2="http://esmt.sn/banque">
+         <ns2:transferId>4</ns2:transferId>
+         <ns2:statut>EXECUTE</ns2:statut>
+      </ns2:addTransferResponse>
+   </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="6215b388-74bb-41af-b770-06d274dc075e" activeEnvironment="Default" name="banque-soap" resourceRoot="" soapui-version="5.10.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="42e7e5bd-cdfc-4961-94e5-6cb6148e5e40" wsaVersion="NONE" name="BanquePortSoap11" type="wsdl" bindingName="{http://esmt.sn/banque}BanquePortSoap11" soapVersion="1_1" anonymous="optional" definition="http://localhost:8080/ws/banque.wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="http://localhost:8080/ws/banque.wsdl"><con:part><con:url>http://localhost:8080/ws/banque.wsdl</con:url><con:content><![CDATA[<wsdl:definitions targetNamespace="http://esmt.sn/banque" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:sch="http://esmt.sn/banque" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://esmt.sn/banque">
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://esmt.sn/banque" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <!--addClient-->
+      <xs:element name="addClientRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="telephone" type="xs:string"/>
+            <xs:element minOccurs="0" name="soldeInitial" type="xs:decimal"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="addClientResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="clientId" type="xs:long"/>
+            <xs:element name="numeroCompte" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--getSolde-->
+      <xs:element name="getSoldeRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="numeroCompte" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getSoldeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="numeroCompte" type="xs:string"/>
+            <xs:element name="solde" type="xs:decimal"/>
+            <xs:element name="devise" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--addTransfer-->
+      <xs:element name="addTransferRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="compteSource" type="xs:string"/>
+            <xs:element name="compteDestination" type="xs:string"/>
+            <xs:element name="montant" type="xs:decimal"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="addTransferResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="transferId" type="xs:long"/>
+            <xs:element name="statut" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!--addPayment-->
+      <xs:element name="addPaymentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="numeroCompte" type="xs:string"/>
+            <xs:element name="montant" type="xs:decimal"/>
+            <xs:element name="beneficiaire" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="addPaymentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="paymentId" type="xs:long"/>
+            <xs:element name="statut" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="addTransferRequest">
+    <wsdl:part element="tns:addTransferRequest" name="addTransferRequest"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addClientResponse">
+    <wsdl:part element="tns:addClientResponse" name="addClientResponse"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addTransferResponse">
+    <wsdl:part element="tns:addTransferResponse" name="addTransferResponse"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSoldeResponse">
+    <wsdl:part element="tns:getSoldeResponse" name="getSoldeResponse"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addPaymentResponse">
+    <wsdl:part element="tns:addPaymentResponse" name="addPaymentResponse"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addPaymentRequest">
+    <wsdl:part element="tns:addPaymentRequest" name="addPaymentRequest"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSoldeRequest">
+    <wsdl:part element="tns:getSoldeRequest" name="getSoldeRequest"></wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addClientRequest">
+    <wsdl:part element="tns:addClientRequest" name="addClientRequest"></wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="BanquePort">
+    <wsdl:operation name="addTransfer">
+      <wsdl:input message="tns:addTransferRequest" name="addTransferRequest"></wsdl:input>
+      <wsdl:output message="tns:addTransferResponse" name="addTransferResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="addClient">
+      <wsdl:input message="tns:addClientRequest" name="addClientRequest"></wsdl:input>
+      <wsdl:output message="tns:addClientResponse" name="addClientResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSolde">
+      <wsdl:input message="tns:getSoldeRequest" name="getSoldeRequest"></wsdl:input>
+      <wsdl:output message="tns:getSoldeResponse" name="getSoldeResponse"></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="addPayment">
+      <wsdl:input message="tns:addPaymentRequest" name="addPaymentRequest"></wsdl:input>
+      <wsdl:output message="tns:addPaymentResponse" name="addPaymentResponse"></wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BanquePortSoap11" type="tns:BanquePort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="addTransfer">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="addTransferRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addTransferResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="addClient">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="addClientRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addClientResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSolde">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="getSoldeRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getSoldeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="addPayment">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="addPaymentRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addPaymentResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="BanquePortService">
+    <wsdl:port binding="tns:BanquePortSoap11" name="BanquePortSoap11">
+      <soap:address location="http://localhost:8080/ws"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://localhost:8080/ws</con:endpoint></con:endpoints><con:operation id="6bad9af8-0f31-44b0-af3f-04524e4484fa" isOneWay="false" action="" name="addClient" bindingOperationName="addClient" type="Request-Response" outputName="addClientResponse" inputName="addClientRequest" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="8a2e54f8-54da-4a2d-aad3-2ea04659545b" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:addClientRequest>\r
+         <ban:nom>?</ban:nom>\r
+         <ban:prenom>?</ban:prenom>\r
+         <ban:email>?</ban:email>\r
+         <ban:telephone>?</ban:telephone>\r
+         <!--Optional:-->\r
+         <ban:soldeInitial>?</ban:soldeInitial>\r
+      </ban:addClientRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://esmt.sn/banque/BanquePort/addClientRequest"/></con:call></con:operation><con:operation id="ab057c7d-d422-4271-a0c1-8a2296e0591b" isOneWay="false" action="" name="addPayment" bindingOperationName="addPayment" type="Request-Response" outputName="addPaymentResponse" inputName="addPaymentRequest" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="07a6cfd2-1af6-4cf8-be24-958b1c75759d" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:addPaymentRequest>\r
+         <ban:numeroCompte>?</ban:numeroCompte>\r
+         <ban:montant>?</ban:montant>\r
+         <ban:beneficiaire>?</ban:beneficiaire>\r
+      </ban:addPaymentRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://esmt.sn/banque/BanquePort/addPaymentRequest"/></con:call></con:operation><con:operation id="8628d39f-b4c9-4bb5-999f-4e00c1c57247" isOneWay="false" action="" name="addTransfer" bindingOperationName="addTransfer" type="Request-Response" outputName="addTransferResponse" inputName="addTransferRequest" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="0eb6cbea-398a-499e-9f24-a9fecaa391a0" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:addTransferRequest>\r
+         <ban:compteSource>?</ban:compteSource>\r
+         <ban:compteDestination>?</ban:compteDestination>\r
+         <ban:montant>?</ban:montant>\r
+      </ban:addTransferRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://esmt.sn/banque/BanquePort/addTransferRequest"/></con:call></con:operation><con:operation id="16e15f8f-ec55-4cd9-9d98-553eedb3f89e" isOneWay="false" action="" name="getSolde" bindingOperationName="getSolde" type="Request-Response" outputName="getSoldeResponse" inputName="getSoldeRequest" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="311b2050-e548-4891-8400-0e1438f6ebe4" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:getSoldeRequest>\r
+         <ban:numeroCompte>?</ban:numeroCompte>\r
+      </ban:getSoldeRequest>\r
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://esmt.sn/banque/BanquePort/getSoldeRequest"/></con:call></con:operation></con:interface><con:testSuite id="fcb71e0a-c202-4cad-8bea-fdf6b2990969" name="BanquePortSoap11 TestSuite"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="a570ffa7-a4e9-4e12-b2a0-c642a7875db1" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="addClient TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="7a587094-7d49-48e5-b17e-090fd716d24a" name="addClient"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>BanquePortSoap11</con:interface><con:operation>addClient</con:operation><con:request name="addClient" id="e1f00fe9-4731-45a7-bae6-06240689c459"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:addClientRequest xmlns:ban="http://esmt.sn/banque">
+	  <ban:nom>Diop</ban:nom>
+	  <ban:prenom>Souleyman</ban:prenom>
+	  <ban:email>s@test.sn</ban:email>
+	  <ban:telephone>770000000</ban:telephone>
+	  <ban:soldeInitial>100000</ban:soldeInitial>
+	 </ban:addClientRequest>
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="ac2cf1ac-7df6-4f67-b5dc-c96ce299ad18" name="SOAP Response"/><con:assertion type="Simple Contains" id="d19b4fe3-0a2f-4328-95ca-8d11a552b980" name="Contains"><con:configuration><token>numeroCompte</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:assertion type="SOAP Fault Assertion" id="6c6c5c9b-0129-4a76-95a4-4591fda67eb0" name="Not SOAP Fault"/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig action="http://esmt.sn/banque/BanquePort/addClientRequest" mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="b9269468-f0b7-4457-82a9-9ac2307511d6" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="addPayment TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="b57c0993-3ae4-4818-90e2-06c4e0ad0e57" name="addPayment"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>BanquePortSoap11</con:interface><con:operation>addPayment</con:operation><con:request name="addPayment" id="29ce0ce1-bfd6-4845-9472-7f33abc4fb8c"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+     <ban:addPaymentRequest xmlns:ban="http://esmt.sn/banque">
+	  <ban:numeroCompte>SN00000001</ban:numeroCompte>
+	  <ban:montant>1000</ban:montant>
+	  <ban:beneficiaire>Senelec</ban:beneficiaire>
+	</ban:addPaymentRequest>
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:assertion type="Simple Contains" id="d4a49f6e-27be-42d5-8001-360a73d478bf" name="Contains"><con:configuration><token>EXECUTE</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:assertion type="SOAP Fault Assertion" id="a80fff38-d15c-4fc8-8470-b1553e50774c" name="Not SOAP Fault"/><con:assertion type="SOAP Response" id="5b44c140-7bcd-4592-beb1-9ce0aaeafef4" name="SOAP Response"/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig action="http://esmt.sn/banque/BanquePort/addPaymentRequest" mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="c4de241f-5ff5-4f5a-9ee0-5c0d1e571c24" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="addTransfer TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="98c37f9f-8550-41e8-9e56-18c22f5f9d18" name="addTransfer"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>BanquePortSoap11</con:interface><con:operation>addTransfer</con:operation><con:request name="addTransfer" id="021d0f0c-4b2e-42be-bcb3-ea93053449ec"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:addTransferRequest xmlns:ban="http://esmt.sn/banque">
+	  <ban:compteSource>SN00000001</ban:compteSource>
+	  <ban:compteDestination>SN00000002</ban:compteDestination>
+	  <ban:montant>5000</ban:montant>
+	</ban:addTransferRequest>
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:assertion type="Simple Contains" id="ddae16dc-5a9f-47cb-88b2-6c8a3f93c096" name="Contains"><con:configuration><token>EXECUTE</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:assertion type="SOAP Fault Assertion" id="e25ce705-a060-4e0c-923f-1e108157f251" name="Not SOAP Fault"/><con:assertion type="SOAP Response" id="48811b86-ffb4-4788-abd6-e9d63a063749" name="SOAP Response"/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig action="http://esmt.sn/banque/BanquePort/addTransferRequest" mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="98cc5500-ce24-4de8-8411-d678a0cbe4ed" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="getSolde TestCase" searchProperties="true"><con:settings/><con:testStep type="request" id="31f36723-523d-4a25-afff-4d6b0a6348bb" name="getSolde"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>BanquePortSoap11</con:interface><con:operation>getSolde</con:operation><con:request name="getSolde" id="13386233-d4da-4c1a-8a54-ffbcb6dcfe5e"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ban="http://esmt.sn/banque">\r
+   <soapenv:Header/>\r
+   <soapenv:Body>\r
+      <ban:getSoldeRequest xmlns:ban="http://esmt.sn/banque">
+	  <ban:numeroCompte>SN00000001</ban:numeroCompte>
+	</ban:getSoldeRequest>
+   </soapenv:Body>\r
+</soapenv:Envelope>]]></con:request><con:assertion type="Simple Contains" id="9a5152e1-faeb-41dd-a92f-d72e4ecf8b6b" name="Contains"><con:configuration><token>XOF</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:assertion type="SOAP Fault Assertion" id="bde49151-e6e3-44c4-bd4a-42ed8eadf6ee" name="Not SOAP Fault"/><con:assertion type="SOAP Response" id="ec74c2f7-aacd-4c33-af7b-deb27ee6952a" name="SOAP Response"/><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig action="http://esmt.sn/banque/BanquePort/getSoldeRequest" mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

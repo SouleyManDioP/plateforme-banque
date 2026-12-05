@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header/>
+   <SOAP-ENV:Body>
+      <ns2:addPaymentResponse xmlns:ns2="http://esmt.sn/banque">
+         <ns2:paymentId>2</ns2:paymentId>
+         <ns2:statut>EXECUTE</ns2:statut>
+      </ns2:addPaymentResponse>
+   </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header/>
+   <SOAP-ENV:Body>
+      <ns2:getSoldeResponse xmlns:ns2="http://esmt.sn/banque">
+         <ns2:numeroCompte>SN00000001</ns2:numeroCompte>
+         <ns2:solde>88000</ns2:solde>
+         <ns2:devise>XOF</ns2:devise>
+      </ns2:getSoldeResponse>
+   </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

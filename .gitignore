@@ -1,0 +1,10 @@
+@"
+.venv/
+__pycache__/
+target/
+.idea/
+*.iml
+.env
+node_modules/
+*.log
+"@ | Set-Content -Encoding utf8 .gitignore

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+   <SOAP-ENV:Header/>
+   <SOAP-ENV:Body>
+      <ns2:addClientResponse xmlns:ns2="http://esmt.sn/banque">
+         <ns2:clientId>2</ns2:clientId>
+         <ns2:numeroCompte>SN00000002</ns2:numeroCompte>
+      </ns2:addClientResponse>
+   </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
